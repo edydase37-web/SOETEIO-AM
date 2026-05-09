@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Atacadão Medeiros | Grande Sorteio Oficial</title>
+    <!-- Google Fonts + Ícones Leves -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Canvas Confetti (leve e moderna) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Montserrat', sans-serif;
+            background: radial-gradient(circle at 10% 30%, #0a0f2a, #030617);
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Efeito de partículas sutis com pseudo-elemento */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.08), transparent),
+                              radial-gradient(1px 1px at 70px 120px, rgba(0,74,173,0.2), transparent);
+            background-repeat: repeat;
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* CAMADA PRINCIPAL */
+        .main-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER FIXO GLASS */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            backdrop-filter: blur(18px);
+            background: rgba(3, 7, 28, 0.75);
+            border-bottom: 1px solid rgba(0, 74, 173, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, #004aad, #ff2b2b);
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(0,74,173,0.3);
+        }
+
+        .logo-text h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #fff, #2bcaff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            color: #ccc;
+            font-weight: 400;
+        }
+
+        .badge-sorteio {
+            background: linear-gradient(95deg, #ff2b2b, #b91c1c);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            box-shadow: 0 0 12px rgba(255,43,43,0.5);
+        }
+
+        .btn-participar {
+            background: rgba(255,255,255,0.08);
+            border: 1.5px solid rgba(255,43,43,0.7);
+            padding: 10px 26px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: white;
+            transition: 0.25s;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+        .btn-participar:hover {
+            background: #ff2b2b;
+            border-color: #ff2b2b;
+            transform: scale(1.02);
+            box-shadow: 0 0 16px rgba(255,43,43,0.5);
+        }
+
+        /* HERO SECTION CINEMATOGRAPHIC WRAPPER */
+        .hero-wrapper {
+            position: relative;
+            margin-top: 110px;
+            border-radius: 60px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            min-height: 500px;
+        }
+        .hero-background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://res.cloudinary.com/dfv4cy1ed/image/upload/f_auto,q_auto/thumb0020_ea5rio');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #030617;
+            z-index: 0;
+        }
+        /* Dark gradient overlay for cinematic effect (Netflix style) */
+        .hero-background-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.05) 100%);
+            z-index: 1;
+        }
+        /* Adjust hero styles to work perfectly over the cinematic background */
+        .hero-wrapper .hero {
+            position: relative;
+            z-index: 2;
+            background: transparent;
+            backdrop-filter: blur(0px);
+            margin-top: 0;
+            box-shadow: none;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        /* Text and elements inside hero remain fully legible */
+        .hero {
+            text-align: center;
+            padding: 40px 20px 40px;
+            border-radius: 60px;
+            transition: all 0.3s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #ffb347, #ff2b2b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 20px auto;
+            color: #e0e0ff;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Card Geral */
+        .card-glass {
+            background: rgba(15, 25, 55, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            border: 1px solid rgba(0,74,173,0.5);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.3);
+            padding: 30px;
+            margin: 40px 0;
+            transition: all 0.2s;
+        }
+
+        /* Área participantes textarea */
+        .participants-area textarea {
+            width: 100%;
+            background: #0a0f24;
+            border: 2px solid #004aad;
+            border-radius: 28px;
+            padding: 20px;
+            font-size: 1rem;
+            font-family: 'Inter', monospace;
+            color: white;
+            resize: vertical;
+            transition: 0.2s;
+        }
+        .participants-area textarea:focus {
+            border-color: #ff2b2b;
+            outline: none;
+            box-shadow: 0 0 15px #ff2b2b80;
+        }
+
+        .counter {
+            background: #001133aa;
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 700;
+            margin-top: 15px;
+            font-size: 1rem;
+        }
+
+        /* ROLETA CENTRAL */
+        .roleta-container {
+            text-align: center;
+        }
+        .winner-card {
+            background: #030617;
+            border-radius: 60px;
+            padding: 40px 20px;
+            margin: 20px 0;
+            border: 2px solid rgba(0,74,173,0.8);
+            box-shadow: 0 0 35px rgba(0,74,173,0.3), inset 0 0 20px rgba(0,0,0,0.3);
+            transition: all 0.2s;
+        }
+        .numero-sorteado {
+            font-size: clamp(2.5rem, 12vw, 5.5rem);
+            font-weight: 800;
+            font-family: 'Montserrat', monospace;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff, #ffb347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px #ff2b2b50;
+            transition: filter 0.1s ease;
+        }
+        .blur-effect {
+            filter: blur(4px);
+            transition: filter 0.08s;
+        }
+        .glow-animate {
+            animation: pulseGlow 0.6s ease-out;
+        }
+        @keyframes pulseGlow {
+            0% { text-shadow: 0 0 0px white; }
+            50% { text-shadow: 0 0 30px #ff2b2b, 0 0 10px #004aad; }
+            100% { text-shadow: 0 0 5px white; }
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        .btn-moderno {
+            padding: 14px 32px;
+            font-weight: 700;
+            border-radius: 60px;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(0,74,173,0.5);
+            color: white;
+        }
+        .btn-moderno.primary {
+            background: linear-gradient(95deg, #004aad, #002b6e);
+            box-shadow: 0 6px 14px rgba(0,74,173,0.4);
+        }
+        .btn-moderno.primary:hover {
+            background: linear-gradient(95deg, #ff2b2b, #b91c1c);
+            transform: scale(1.02);
+        }
+        .btn-moderno.secondary:hover {
+            background: rgba(255,43,43,0.2);
+            border-color: #ff2b2b;
+        }
+        .result-area {
+            border-top: 1px solid rgba(0,74,173,0.4);
+            padding-top: 20px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        .vencedor-info {
+            background: linear-gradient(145deg, #004aad30, #ff2b2b30);
+            border-radius: 48px;
+            padding: 20px;
+            margin-top: 30px;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .main-wrapper {
+                padding: 0 16px;
+            }
+            .header-container {
+                padding: 12px 16px;
+            }
+            .logo-text h2 {
+                font-size: 1.1rem;
+            }
+            .badge-sorteio {
+                font-size: 0.7rem;
+                padding: 4px 12px;
+            }
+            .btn-moderno {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+            .card-glass {
+                padding: 20px;
+            }
+            .hero-wrapper {
+                margin-top: 90px;
+                border-radius: 40px;
+                min-height: 280px;
+            }
+            .hero {
+                padding: 30px 16px 30px;
+            }
+            .hero h1 {
+                font-size: clamp(2rem, 8vw, 3.5rem);
+            }
+            .hero p {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-container">
+        <div class="logo-area">
+            <div class="logo-icon">⚡</div>
+            <div class="logo-text">
+                <h2>ATACADÃO MEDEIROS</h2>
+                <span>💥 Gigante da Economia</span>
+            </div>
+            <div class="badge-sorteio"><i class="fas fa-trophy"></i> SORTEIO OFICIAL</div>
+        </div>
+        <button class="btn-participar" id="scrollParticiparBtn"><i class="fas fa-users"></i> Participar</button>
+    </div>
+</div>
+
+<main class="main-wrapper">
+    <!-- HERO SECTION CINEMATOGRAPHIC COM BACKGROUND PREMIUM -->
+    <div class="hero-wrapper">
+        <div class="hero-background-image"></div>
+        <section class="hero">
+            <h1> </h1>
+        </section>
+    </div>
+
+    <!-- ÁREA DE PARTICIPANTES (Textarea + contador) -->
+    <div class="card-glass participants-area" id="participantesArea">
+        <h3><i class="fas fa-phone-alt"></i> BASE DE PARTICIPANTES</h3>
+        <p style="opacity:0.8; margin-bottom: 12px;">Cole abaixo os números de telefone (um por linha). O sistema remove duplicatas automaticamente e suporta milhares!</p>
+        <textarea id="participantsInput" rows="8" placeholder="Exemplo:&#10;63999999999&#10;63988888888&#10;63977777777&#10;..."></textarea>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <div class="counter"><i class="fas fa-user-check"></i> Participantes carregados: <span id="contadorNumeros">0</span></div>
+            <button class="btn-moderno secondary" id="resetBaseBtn" style="margin-top: 12px;"><i class="fas fa-eraser"></i> Resetar Lista</button>
+        </div>
+    </div>
+
+    <!-- ÁREA DA ROLETA / SORTEIO PRINCIPAL -->
+    <div class="card-glass roleta-container">
+        <h2 style="text-align: center;"><i class="fas fa-slot-machine"></i> SORTEIO AO VIVO</h2>
+        <div class="winner-card" id="winnerCard">
+            <div id="dynamicNumber" class="numero-sorteado">⚡ AGUARDANDO ⚡</div>
+        </div>
+        <div class="btn-group">
+            <button class="btn-moderno primary" id="sortearBtn"><i class="fas fa-play"></i> SORTEAR AGORA</button>
+            <button class="btn-moderno secondary" id="novoSorteioBtn"><i class="fas fa-redo-alt"></i> NOVO SORTEIO</button>
+            <button class="btn-moderno secondary" id="resetResultadoBtn"><i class="fas fa-broom"></i> RESETAR TUDO</button>
+        </div>
+        <div class="result-area" id="resultArea">
+            <div id="resultadoDisplay" style="font-size: 1.1rem;">Nenhum sorteio realizado até o momento.</div>
+        </div>
+    </div>
+
+    <!-- INFORMAÇÕES ADICIONAIS / ÚLTIMO VENCEDOR -->
+    <div class="vencedor-info" id="winnerInfoBox">
+        <div><i class="fas fa-chart-line"></i> <strong>Último vencedor:</strong> <span id="ultimoVencedor">---</span></div>
+        <div><i class="fas fa-calendar-alt"></i> <strong>Data/Hora:</strong> <span id="dataHoraSorteio">---</span></div>
+        <div><i class="fas fa-database"></i> <strong>Total de participantes na base:</strong> <span id="totalBaseInfo">0</span></div>
+    </div>
+    <footer>
+        <p>© 2025 Atacadão Medeiros – Sorteio oficial e transparente. Boa sorte!</p>
+    </footer>
+</main>
+
+<script>
+    // ========================== Variáveis Globais ==========================
+    let participantesArray = [];        // armazena participantes únicos (strings)
+    let sorteioAtivo = false;           // trava durante animação
+    let animationInterval = null;
+    let animationTimeout = null;
+    let vencedorAtual = null;           // último vencedor real
+    let dataHoraUltimo = null;
+
+    // Elementos DOM
+    const textarea = document.getElementById('participantsInput');
+    const contadorSpan = document.getElementById('contadorNumeros');
+    const dynamicNumberDiv = document.getElementById('dynamicNumber');
+    const resultadoDisplay = document.getElementById('resultadoDisplay');
+    const ultimoVencedorSpan = document.getElementById('ultimoVencedor');
+    const dataHoraSorteioSpan = document.getElementById('dataHoraSorteio');
+    const totalBaseInfoSpan = document.getElementById('totalBaseInfo');
+
+    // ========================== FUNÇÕES AUXILIARES ==========================
+    // Processa o textarea: extrai números/linhas, remove duplicatas, espaços e linhas vazias
+    function processarListaParticipantes() {
+        const raw = textarea.value;
+        let linhas = raw.split(/\r?\n/);
+        // remover espaços e linhas vazias
+        const participantes = [];
+        for (let linha of linhas) {
+            let trimmed = linha.trim();
+            if (trimmed !== "") {
+                participantes.push(trimmed);
+            }
+        }
+        // remover duplicatas (preservando ordem de primeira ocorrência)
+        const uniqueSet = new Set();
+        const unicos = [];
+        for (let p of participantes) {
+            if (!uniqueSet.has(p)) {
+                uniqueSet.add(p);
+                unicos.push(p);
+            }
+        }
+        participantesArray = unicos;
+        atualizarContadores();
+        return unicos.length;
+    }
+
+    function atualizarContadores() {
+        const total = participantesArray.length;
+        contadorSpan.innerText = total;
+        totalBaseInfoSpan.innerText = total;
+        // se não houver participantes, alterar mensagem visual
+        if (total === 0) {
+            dynamicNumberDiv.innerText = "📭 SEM DADOS";
+        } else {
+            if (!sorteioAtivo && dynamicNumberDiv.innerText === "📭 SEM DADOS") {
+                dynamicNumberDiv.innerText = "🎲 PRONTO 🎲";
+            }
+        }
+    }
+
+    // Atualiza a interface do último sorteio
+    function atualizarUIResultado(vencedor, dataObj = null) {
+        if (!vencedor) {
+            resultadoDisplay.innerHTML = "Nenhum sorteio realizado até o momento.";
+            ultimoVencedorSpan.innerText = "---";
+            dataHoraSorteioSpan.innerText = "---";
+            return;
+        }
+        resultadoDisplay.innerHTML = `<i class="fas fa-crown" style="color:#ffd966"></i> <strong style="font-size:1.4rem;">🎉 VENCEDOR(A) 🎉</strong><br>
+                                       <span style="font-size:2rem; font-weight:800;">${vencedor}</span>`;
+        ultimoVencedorSpan.innerText = vencedor;
+        if (dataObj) {
+            dataHoraSorteioSpan.innerText = dataObj.toLocaleString('pt-BR');
+        } else {
+            dataHoraSorteioSpan.innerText = new Date().toLocaleString('pt-BR');
+        }
+    }
+
+    // Efeito confetes premium
+    function lancarConfetes() {
+        canvasConfetti({
+            particleCount: 180,
+            spread: 100,
+            origin: { y: 0.6 },
+            startVelocity: 20,
+            colors: ['#004aad', '#ff2b2b', '#ffffff', '#ffb347']
+        });
+        canvasConfetti({
+            particleCount: 70,
+            spread: 130,
+            origin: { y: 0.4, x: 0.2 },
+            startVelocity: 25
+        });
+        canvasConfetti({
+            particleCount: 70,
+            spread: 130,
+            origin: { y: 0.4, x: 0.8 },
+            startVelocity: 25
+        });
+    }
+
+    // Para efeito de vitória adicional
+    function efeitoVitoriaNumero() {
+        dynamicNumberDiv.classList.add('glow-animate');
+        setTimeout(() => dynamicNumberDiv.classList.remove('glow-animate'), 700);
+        lancarConfetes();
+    }
+
+    // Limpa animações e libera interface
+    function abortarAnimacao() {
+        if (animationInterval) {
+            clearInterval(animationInterval);
+            animationInterval = null;
+        }
+        if (animationTimeout) {
+            clearTimeout(animationTimeout);
+            animationTimeout = null;
+        }
+        sorteioAtivo = false;
+        // remover classe de blur
+        dynamicNumberDiv.classList.remove('blur-effect');
+    }
+
+    // Função principal de sorteio com animação estilo roleta (velocidade variável)
+    function iniciarSorteioAnimado() {
+        if (sorteioAtivo) {
+            // se já sorteando, não permitir
+            return;
+        }
+        if (participantesArray.length === 0) {
+            alert("⚠️ Nenhum participante carregado! Cole números na área de participantes.");
+            return;
+        }
+        // abortar qualquer animação residual
+        abortarAnimacao();
+        
+        sorteioAtivo = true;
+        // adiciona leve blur durante velocidade alta
+        dynamicNumberDiv.classList.add('blur-effect');
+        
+        // Número total de ciclos da animação (30 passos)
+        const totalSteps = 34;
+        let currentStep = 0;
+        // Intervalos: rápido (25ms) até lento (280ms)
+        const startDelay = 22;
+        const endDelay = 280;
+        
+        // Vamos armazenar o vencedor final (aleatório verdadeiro)
+        const indexVencedorFinal = Math.floor(Math.random() * participantesArray.length);
+        const vencedorFinal = participantesArray[indexVencedorFinal];
+        
+        // Função para gerar número aleatório da lista (não repetitivo mas qualquer)
+        function getRandomParticipant() {
+            const randIdx = Math.floor(Math.random() * participantesArray.length);
+            return participantesArray[randIdx];
+        }
+        
+        // Exibir números aleatórios rapidamente
+        function stepAnimation() {
+            if (!sorteioAtivo) return;
+            if (currentStep < totalSteps) {
+                // Durante a animação, exibe número aleatório (evita spoiler)
+                let tempNumber = getRandomParticipant();
+                dynamicNumberDiv.innerText = tempNumber;
+                // Ajusta velocidade progressivamente
+                let progress = currentStep / totalSteps; // 0..1
+                let currentDelay = startDelay + (endDelay - startDelay) * Math.pow(progress, 1.4);
+                currentStep++;
+                animationTimeout = setTimeout(() => {
+                    stepAnimation();
+                }, currentDelay);
+            } else {
+                // Fim da animação: mostra vencedor final real
+                dynamicNumberDiv.innerText = vencedorFinal;
+                dynamicNumberDiv.classList.remove('blur-effect');
+                vencedorAtual = vencedorFinal;
+                const dataSorteio = new Date();
+                dataHoraUltimo = dataSorteio;
+                // Atualiza UI com resultado
+                atualizarUIResultado(vencedorFinal, dataSorteio);
+                // Efeito de vitória + confetes
+                efeitoVitoriaNumero();
+                sorteioAtivo = false;
+                // liberar botões
+                animationInterval = null;
+                animationTimeout = null;
+            }
+        }
+        
+        // Iniciar o passo a passo
+        stepAnimation();
+    }
+    
+    // Função "NOVO SORTEIO": limpa resultados mantendo participantes e reseta display
+    function novoSorteio() {
+        if (sorteioAtivo) {
+            abortarAnimacao();
+        }
+        vencedorAtual = null;
+        dataHoraUltimo = null;
+        atualizarUIResultado(null);
+        if (participantesArray.length > 0) {
+            dynamicNumberDiv.innerText = "🎲 PRONTO 🎲";
+            dynamicNumberDiv.classList.remove('blur-effect');
+        } else {
+            dynamicNumberDiv.innerText = "📭 SEM DADOS";
+        }
+        // não remove participantes
+    }
+    
+    // Resetar TUDO: limpa textarea, participantes, reseta resultados
+    function resetarCompleto() {
+        if (sorteioAtivo) abortarAnimacao();
+        textarea.value = "";
+        participantesArray = [];
+        atualizarContadores();
+        novoSorteio(); // limpa UI de resultado
+        dynamicNumberDiv.innerText = "📭 COLE NÚMEROS";
+        vencedorAtual = null;
+        dataHoraUltimo = null;
+        atualizarUIResultado(null);
+    }
+    
+    // Resetar apenas base (limpa participantes, não mexe no sorteio corrente)
+    function resetarBase() {
+        if (sorteioAtivo) abortarAnimacao();
+        textarea.value = "";
+        participantesArray = [];
+        atualizarContadores();
+        if (participantesArray.length === 0) {
+            dynamicNumberDiv.innerText = "📭 BASE VAZIA";
+        }
+        novoSorteio(); // limpa resultado pq perdeu base
+    }
+    
+    // Sincronizar sempre que textarea mudar (input) - suporte massivo
+    function onTextareaChange() {
+        if (sorteioAtivo) {
+            // evita recarga conflito com sorteio ativo, mas não interrompe, apenas não recarrega agora
+            return;
+        }
+        const totalAntigo = participantesArray.length;
+        processarListaParticipantes();
+        // Se após processamento número de participantes mudou e não estamos animando, manter display neutro
+        if (participantesArray.length > 0 && !sorteioAtivo && (dynamicNumberDiv.innerText === "📭 COLE NÚMEROS" || dynamicNumberDiv.innerText === "📭 BASE VAZIA" || dynamicNumberDiv.innerText === "⚡ AGUARDANDO ⚡")) {
+            dynamicNumberDiv.innerText = "🎲 PRONTO 🎲";
+        } else if (participantesArray.length === 0 && !sorteioAtivo) {
+            dynamicNumberDiv.innerText = "📭 BASE VAZIA";
+        }
+    }
+    
+    // ========================== EVENT LISTENERS & INICIALIZAÇÃO ==========================
+    document.getElementById('sortearBtn').addEventListener('click', () => {
+        if (participantesArray.length === 0) {
+            alert("❌ Nenhum participante cadastrado! Adicione números na área acima.");
+            return;
+        }
+        iniciarSorteioAnimado();
+    });
+    const heroSortearBtn = document.getElementById('heroSortearBtn');
+    if (heroSortearBtn) {
+        heroSortearBtn.addEventListener('click', () => {
+            if (participantesArray.length === 0) {
+                alert("❌ Base vazia. Por favor, cole os números dos participantes antes de sortear.");
+                return;
+            }
+            iniciarSorteioAnimado();
+        });
+    }
+    document.getElementById('novoSorteioBtn').addEventListener('click', () => {
+        if (sorteioAtivo) abortarAnimacao();
+        novoSorteio();
+    });
+    document.getElementById('resetResultadoBtn').addEventListener('click', () => {
+        resetarCompleto();
+    });
+    document.getElementById('resetBaseBtn').addEventListener('click', () => {
+        resetarBase();
+    });
+    
+    // Rolar suavemente para área de participantes
+    document.getElementById('scrollParticiparBtn').addEventListener('click', () => {
+        document.getElementById('participantesArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    
+    // Atualizar ao colar ou digitar (suporte a grande volume)
+    textarea.addEventListener('input', function() {
+        onTextareaChange();
+    });
+    
+    // Carregar dados exemplo iniciais educativos (alguns telefones fictícios)
+    function carregarExemploInicial() {
+        const exemplo = "63999911111\n63988822222\n63977733333\n63966644444\n63955555555\n63944466666\n63933377777";
+        textarea.value = exemplo;
+        processarListaParticipantes();
+        dynamicNumberDiv.innerText = "🎲 PRONTO 🎲";
+        atualizarUIResultado(null);
+    }
+    
+    // Inicialização amigável
+    carregarExemploInicial();
+    // Observação: o contador de participantes já reflete os exemplos
+    // Sorteio totalmente aleatório real sem viés
+</script>
+</body>
+</html>
